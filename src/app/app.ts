@@ -33,6 +33,7 @@ import { MessagingNavComponent } from './components/shared/messaging-nav/messagi
 import { TestingNavComponent } from './components/shared/testing-nav/testing-nav';
 import { DsaNavComponent } from './components/shared/dsa-nav/dsa-nav';
 import { AiNavComponent } from './components/shared/ai-nav/ai-nav';
+import { QaNavComponent } from './components/shared/qa-nav/qa-nav';
 import { SUBTOPICS, SubtopicNavEntry } from './data/subtopics';
 
 // Difficulty metadata for nav badges
@@ -43,7 +44,7 @@ const DIFF: Record<string, string> = Object.fromEntries(
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, RouterLink, RouterLinkActive, BreadcrumbComponent,
-            PageSidebarComponent, SearchComponent, BackToTopComponent, GoNavComponent, RustNavComponent, DevopsNavComponent, ContainersNavComponent, AwsNavComponent, AzureNavComponent, LinuxNavComponent, TerraformNavComponent, MeshNavComponent, SysdesignNavComponent, ArchNavComponent, DpNavComponent, SecurityNavComponent, ApiDesignNavComponent, ObsNavComponent, MongoNavComponent, RedisNavComponent, GqlNavComponent, MessagingNavComponent, TestingNavComponent, DsaNavComponent, AiNavComponent],
+            PageSidebarComponent, SearchComponent, BackToTopComponent, GoNavComponent, RustNavComponent, DevopsNavComponent, ContainersNavComponent, AwsNavComponent, AzureNavComponent, LinuxNavComponent, TerraformNavComponent, MeshNavComponent, SysdesignNavComponent, ArchNavComponent, DpNavComponent, SecurityNavComponent, ApiDesignNavComponent, ObsNavComponent, MongoNavComponent, RedisNavComponent, GqlNavComponent, MessagingNavComponent, TestingNavComponent, DsaNavComponent, AiNavComponent, QaNavComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -83,11 +84,11 @@ export class App {
       '/mongodb','/redis','/graphql','/messaging',
       '/design-patterns','/arch-patterns','/api-design','/system-design','/security','/observability',
       '/devops','/linux','/containers','/terraform','/azure','/aws','/service-mesh',
-      '/dsa','/testing-hub','/ai',
+      '/dsa','/testing-hub','/ai','/qa',
     ].includes(url);
   });
 
-  currentSection = computed<'angular' | 'csharp' | 'aspnet' | 'sql' | 'typescript' | 'react' | 'javascript' | 'html' | 'css' | 'performance' | 'blazor' | 'node' | 'python' | 'go' | 'rust' | 'devops' | 'containers' | 'aws' | 'azure' | 'linux' | 'terraform' | 'mesh' | 'system-design' | 'arch-patterns' | 'design-patterns' | 'security' | 'api-design' | 'observability' | 'mongodb' | 'redis' | 'graphql' | 'messaging' | 'testing-hub' | 'dsa' | 'ai' | 'hub'>(() => {
+  currentSection = computed<'angular' | 'csharp' | 'aspnet' | 'sql' | 'typescript' | 'react' | 'javascript' | 'html' | 'css' | 'performance' | 'blazor' | 'node' | 'python' | 'go' | 'rust' | 'devops' | 'containers' | 'aws' | 'azure' | 'linux' | 'terraform' | 'mesh' | 'system-design' | 'arch-patterns' | 'design-patterns' | 'security' | 'api-design' | 'observability' | 'mongodb' | 'redis' | 'graphql' | 'messaging' | 'testing-hub' | 'dsa' | 'ai' | 'qa' | 'hub'>(() => {
     const url = this.currentUrl();
     if (url.startsWith('/angular'))    return 'angular';
     if (url.startsWith('/csharp'))     return 'csharp';
@@ -124,6 +125,7 @@ export class App {
     if (url.startsWith('/testing-hub'))  return 'testing-hub';
     if (url.startsWith('/dsa'))          return 'dsa';
     if (url.startsWith('/ai'))           return 'ai';
+    if (url.startsWith('/qa'))           return 'qa';
     return 'hub';
   });
 

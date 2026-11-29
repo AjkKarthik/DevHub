@@ -11429,38 +11429,30 @@ Confirmed via direct file inspection before the pilot (`/ai/ml-fundamentals`, 20
   Phase 10: 1 of 21 topics have subtopics (`/go/fundamentals`, pilot batch, 2026-07-17) — see
   "Go hub subtopic wiring" section above for the `SUBTOPICS` circular-import fix
   (`src/app/data/subtopics.ts`) every future `*NavComponent`-based hub's own pilot needs too.
-- **Rust hub**: 1 trackable topic page live (21 total planned) + 2 reference pages planned
-  (23 cards total). **In progress — Phase 11A, scaffolded 2026-09-23.** Rust-orange theme
-  `$accent: #ce422b`, tint `#fdf2ee`, dark `#f4795e`, dark icon bg `#2b120c`. Search prefix
-  `rust-`. Route: `/rust`. CSS classes: `.rust-page`, `.rust-icon`, `.rust-section`. Icon
-  content: `Rs` (light-tint icon generation, matching Go/Python — NOT solid-fill).
-  `tech="rust"` in `app-page-meta` — Rust got its own dedicated playground branch (unlike Go/
-  Python/Node, which share `tech="javascript"`), linking to the real official Rust Playground
-  (`https://play.rust-lang.org/`), matching the precedent set by hubs with a genuine official
-  playground (C# → .NET Fiddle). `Challenge.language`/`CodeTab.language` both extended with
-  `'rust'` (register `hljs`'s own `rust` language module in `code-block.ts`).
-  Nav groups: Foundations (9), Memory & Concurrency (4), Building Things (5), Craft & Ops (3),
-  Reference (2). `available: true` so far only for `rust-fundamentals`; every other card in
-  `backend/rust/home/home.ts` is `available: false` (SOON) until written. Progress:
-  `rustTotal=1` in progress.service.ts — **bump this as more topic pages ship**, it does not
-  auto-track the full planned count the way a finished hub's total does. Rust pages use
-  `app-common-mistakes` AND `app-revision-card`, standard topic-page anatomy (no subtopics yet
-  — Phase 10 subtopic rollout comes only after this hub's topic-page tier is complete, per the
-  standing "no Phase 10 subtopics on a hub still building its topic-page tier" rule).
-  `RustNavComponent` at `shared/rust-nav/rust-nav.ts` — built as a proper `*NavComponent` from
-  day one, copying `GoNavComponent`'s structure directly (no accordion-support retrofit needed,
-  unlike almost every earlier `*NavComponent` hub's own pilot). `SUBTOPICS` key proactively
-  hub-prefixed to `rust-fundamentals` (not bare `fundamentals`) specifically to avoid the
-  well-documented collision with the JavaScript hub's own bare `fundamentals` topic — confirmed
-  collision-free before use, per the standing collision-detection discipline. DevHub home card
-  (`hub-home.ts`) flipped to `available: true` with `topics: 23` (the FULL planned count, not
-  just the 1 shipped so far) immediately upon the hub itself becoming reachable — matching the
-  precedent set by the Web Performance hub's own in-progress rollout, where the top-level card
-  goes live as soon as the hub has a working home page listing every planned topic (with its own
-  per-topic SOON badges), not only once every page is written. Remaining 20 topic pages + 2
-  reference pages (`rust-cheatsheet`, `rust-interview-prep`) still need to be written — see
-  TODO.md's Phase 11A section for the proposed topic list (a starting shape, not a locked spec;
-  each page still needs its own accuracy/research pass, same discipline as every other hub).
+- **Rust hub**: 21 trackable topic pages + 2 reference pages (23 cards total). Feature-complete
+  (Phase 11A, finished 2026-10-08). Rust-orange theme `$accent: #ce422b`, tint `#fdf2ee`, dark
+  `#f4795e`, dark icon bg `#2b120c`. Search prefix `rust-`. Route: `/rust`. CSS classes
+  `.rust-page`/`.rust-icon`/`.rust-section`, icon `Rs` (light tint). `tech="rust"` (links to the
+  official Rust Playground). `Challenge.language`/`CodeTab.language` include `'rust'`.
+  Progress `rustTotal=21`. `RustNavComponent` at `shared/rust-nav/rust-nav.ts` (subtopics accordion
+  built in from day one). Pages are generated from specs in `tools/phase11/pages/rust*/` with
+  `node tools/phase11/page.js rust <slugs>`, wired into the existing hub with
+  `node tools/phase11/wire.js rust <slugs>`, and every Rust tab is compiled and run with
+  `tools/phase11/rscheck.js` (needs a local Rust toolchain). No Phase 10 subtopics yet.
+- **QA Engineering hub**: 22 trackable topic pages + 2 reference pages (24 cards total).
+  Feature-complete (Phase 11B, finished 2026-11-29). Route `/qa`, folder `fundamentals/qa`, search
+  prefix `qa-`, progress `qaTotal=22`, `QaNavComponent` at `shared/qa-nav/qa-nav.ts` (nav groups
+  generated from `tools/phase11/qa.config.js`; accordion support built in). Hub config lives in
+  `tools/phase11/qa.config.js`; data (labels, sidebar, search) is generated into
+  `src/app/data/hub-qa.ts` — edit specs/config and re-run, never hand-edit that file. Pages are
+  generated from specs in `tools/phase11/pages/qa/` with `node tools/phase11/page.js qa [slugs]`;
+  every TypeScript code tab and challenge solution is executed with
+  `node tools/phase11/tscheck.js qa <slug>` (mark non-runnable tabs `run: false`). Code tabs also
+  use `java`, `python`, `yaml` and `gherkin` (registered in `code-block.ts`). Distinct from the
+  developer-focused Testing hub (`/testing-hub`): this hub covers the QA discipline (test design,
+  defect lifecycle, exploratory/usability/accessibility testing, Selenium, Postman, JMeter/k6,
+  test management). Spec gotcha: the Write tool turns a `\u0027` escape into a raw apostrophe, which
+  breaks a single-quoted string — write `\'` instead. No Phase 10 subtopics yet.
 - **Python hub**: 21 trackable topic pages + 2 reference pages (23 cards total). Feature-complete.
   Blue theme `$accent: #3776ab`, tint `#eff8ff`. Search prefix `py-`. Route: `/python`.
   CSS classes: `.py-page`, `.py-icon`, `.py-section` (corrected 2026-07-16 — previously misdocumented as
@@ -12732,8 +12724,8 @@ Confirmed via direct file inspection before the pilot (`/ai/ml-fundamentals`, 20
   `$$searchCount` field reference (the real mechanism is `$$SEARCH_META`) found and fixed on the
   Atlas Search & Vector Search page (verified via WebFetch against MongoDB's own Counting Search
   Results documentation).
-- **Hub home**: Angular, C#, ASP.NET Core, SQL, TypeScript, React, JavaScript, CSS, HTML, Blazor, Go, Node.js, Python, DevOps, AWS, Azure, Linux, Redis, GraphQL, Messaging, Testing, DSA, AI/ML, Containers/K8s, Terraform/IaC, Service Mesh, System Design, Architecture Patterns, Design Patterns, Security, API Design, Observability, Web Performance, and MongoDB are all `available: true`. Everything else "Soon".
-- Progress totals: Angular 58, C# 50, ASP.NET Core 45, SQL 44, TypeScript 20, React 17, JavaScript 22, CSS 22, HTML 23, Web Performance 20, Blazor 20, Go 21, Node.js 23, Python 21, DevOps 21, AWS 21, Azure 22, Linux 19, Redis 21, GraphQL 20, Messaging 20, Testing 19, DSA 21, AI 19, Containers/K8s 22, Terraform 21, Service Mesh 19, System Design 24, Architecture Patterns 22, Design Patterns 36, Security 23, API Design 19, Observability 20, MongoDB 21 (`progress.service.ts`).
+- **Hub home**: Angular, C#, ASP.NET Core, SQL, TypeScript, React, JavaScript, CSS, HTML, Blazor, Go, Node.js, Python, DevOps, AWS, Azure, Linux, Redis, GraphQL, Messaging, Testing, DSA, AI/ML, Containers/K8s, Terraform/IaC, Service Mesh, System Design, Architecture Patterns, Design Patterns, Security, API Design, Observability, Web Performance, MongoDB, Rust, and QA Engineering are all `available: true`. Everything else "Soon".
+- Progress totals: Angular 58, C# 50, ASP.NET Core 45, SQL 44, TypeScript 20, React 17, JavaScript 22, CSS 22, HTML 23, Web Performance 20, Blazor 20, Go 21, Node.js 23, Python 21, DevOps 21, AWS 21, Azure 22, Linux 19, Redis 21, GraphQL 20, Messaging 20, Testing 19, DSA 21, AI 19, Containers/K8s 22, Terraform 21, Service Mesh 19, System Design 24, Architecture Patterns 22, Design Patterns 36, Security 23, API Design 19, Observability 20, MongoDB 21, Rust 21, QA 22 (`progress.service.ts`).
 - Hero stat: "933+ Live Pages" (corrected 2026-07-01 — hub-home.ts's Angular card was showing `topics: 63` instead of the actual 68, undercounting the site total by 5).
 
 ## Working practices

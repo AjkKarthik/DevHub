@@ -1,3 +1,4 @@
+import { QA_LABELS } from '../../../data/hub-qa';
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink, NavigationEnd } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -1577,6 +1578,17 @@ const RUST_LABELS: Record<string, string> = {
   'smart-pointers': 'Smart Pointers',
   'concurrency-threads': 'Concurrency & Threads',
   'async-await': 'Async/Await',
+  'unsafe-ffi': 'Unsafe Rust & FFI',
+  'web-frameworks': 'Web Frameworks',
+  'rest-apis': 'Building REST APIs',
+  'serialization': 'Serialization',
+  'cli-tools': 'CLI Tools',
+  'wasm': 'WASM with Rust',
+  'testing': 'Testing in Rust',
+  'macros': 'Macros',
+  'performance-profiling': 'Performance & Profiling',
+  'cheatsheet': 'Rust Cheat Sheet',
+  'interview-prep': 'Rust Interview Prep',
 };
 
 const GO_LABELS: Record<string, string> = {
@@ -3619,6 +3631,7 @@ const TECH_SECTIONS: Record<string, { label: string; path: string }> = {
   'dsa':             { label: 'DSA',                   path: '/dsa'             },
   'testing-hub':     { label: 'Testing',               path: '/testing-hub'     },
   'ai':              { label: 'AI & LLMs',             path: '/ai'              },
+  'qa':              { label: "QA Engineering", path: '/qa' },
 };
 
 @Component({
@@ -3767,6 +3780,7 @@ export class BreadcrumbComponent {
                  : hubSlug === 'testing-hub'    ? TESTING_LABELS
                  : hubSlug === 'dsa'            ? DSA_LABELS
                  : hubSlug === 'ai'             ? AI_LABELS
+                 : hubSlug === 'qa'            ? QA_LABELS
                  : ROUTE_LABELS;
     return labels;
   }

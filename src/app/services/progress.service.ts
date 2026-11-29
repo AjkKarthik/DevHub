@@ -79,7 +79,7 @@ export class ProgressService {
 
   // ── Rust (keys prefixed 'rust-') ─────────────────────────────────────────
   // NOTE: hub is brand new — bump this total as more topic pages ship.
-  readonly rustTotal  = 12;
+  readonly rustTotal  = 21;
   readonly rustCount  = computed(() => [...this._done()].filter(r => r.startsWith('rust-')).length);
   readonly rustPct    = computed(() => Math.round((this.rustCount() / this.rustTotal) * 100));
 
@@ -147,6 +147,11 @@ export class ProgressService {
   readonly aiTotal   = 19;
   readonly aiCount   = computed(() => [...this._done()].filter(r => r.startsWith('ai-')).length);
   readonly aiPct     = computed(() => Math.round((this.aiCount() / this.aiTotal) * 100));
+
+  // ── QA Engineering (keys prefixed 'qa-') ──
+  readonly qaTotal = 22;
+  readonly qaCount = computed(() => [...this._done()].filter(r => r.startsWith('qa-')).length);
+  readonly qaPct   = computed(() => Math.round((this.qaCount() / this.qaTotal) * 100));
 
   // ── Terraform (keys prefixed 'tf-') ──────────────────────────────────────
   readonly tfTotal  = 21;
