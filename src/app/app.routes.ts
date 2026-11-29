@@ -5316,6 +5316,17 @@ export const routes: Routes = [
     { path: 'ai-dotnet',                 loadComponent: () => import('./components/fundamentals/ai/ai-dotnet/ai-dotnet').then(m => m.AiDotnet) },
   ] },
 
+  { path: 'qa', children: [
+    { path: '', loadComponent: () => import('./components/fundamentals/qa/home/home').then(m => m.QaHome) },
+    { path: 'qa-fundamentals', loadComponent: () => import('./components/fundamentals/qa/qa-fundamentals/qa-fundamentals').then(m => m.QaQaFundamentals) },
+    { path: 'test-case-design', loadComponent: () => import('./components/fundamentals/qa/test-case-design/test-case-design').then(m => m.QaTestCaseDesign) },
+    { path: 'test-planning', loadComponent: () => import('./components/fundamentals/qa/test-planning/test-planning').then(m => m.QaTestPlanning) },
+    { path: 'requirements-traceability', loadComponent: () => import('./components/fundamentals/qa/requirements-traceability/requirements-traceability').then(m => m.QaRequirementsTraceability) },
+    { path: 'defect-lifecycle', loadComponent: () => import('./components/fundamentals/qa/defect-lifecycle/defect-lifecycle').then(m => m.QaDefectLifecycle) },
+    { path: 'functional-testing', loadComponent: () => import('./components/fundamentals/qa/functional-testing/functional-testing').then(m => m.QaFunctionalTesting) },
+    { path: 'regression-testing', loadComponent: () => import('./components/fundamentals/qa/regression-testing/regression-testing').then(m => m.QaRegressionTesting) },
+    { path: 'smoke-sanity', loadComponent: () => import('./components/fundamentals/qa/smoke-sanity/smoke-sanity').then(m => m.QaSmokeSanity) },
+  ] },
   { path: '**', redirectTo: '' },
 ];
 

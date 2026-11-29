@@ -148,6 +148,11 @@ export class ProgressService {
   readonly aiCount   = computed(() => [...this._done()].filter(r => r.startsWith('ai-')).length);
   readonly aiPct     = computed(() => Math.round((this.aiCount() / this.aiTotal) * 100));
 
+  // ── QA Engineering (keys prefixed 'qa-') ──
+  readonly qaTotal = 8;
+  readonly qaCount = computed(() => [...this._done()].filter(r => r.startsWith('qa-')).length);
+  readonly qaPct   = computed(() => Math.round((this.qaCount() / this.qaTotal) * 100));
+
   // ── Terraform (keys prefixed 'tf-') ──────────────────────────────────────
   readonly tfTotal  = 21;
   readonly tfCount  = computed(() => [...this._done()].filter(r => r.startsWith('tf-')).length);

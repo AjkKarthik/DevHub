@@ -1,3 +1,4 @@
+import { QA_SEARCH } from '../data/hub-qa';
 import { Injectable, signal, computed } from '@angular/core';
 
 export type Difficulty = 'beginner' | 'intermediate' | 'advanced';
@@ -3559,6 +3560,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { route: 'hub-dsa',              title: 'DSA',                   section: 'Fundamentals',  difficulty: 'intermediate', keywords: 'dsa data structures algorithms big o arrays trees graphs sorting dynamic programming' },
   { route: 'hub-testing-hub',      title: 'Testing',               section: 'Fundamentals',  difficulty: 'intermediate', keywords: 'testing unit integration e2e jest cypress playwright tdd bdd pact contract coverage' },
   { route: 'hub-ai',               title: 'AI & LLMs',             section: 'AI',            difficulty: 'intermediate', keywords: 'ai llm prompt engineering rag embeddings agents langchain semantic kernel openai' },
+  ...QA_SEARCH,
 ];
 
 @Injectable({ providedIn: 'root' })

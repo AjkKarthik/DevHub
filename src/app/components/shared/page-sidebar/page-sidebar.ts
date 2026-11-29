@@ -1,3 +1,4 @@
+import { QA_DEFAULT, QA_SIDEBAR } from '../../../data/hub-qa';
 import { Component, computed, inject } from '@angular/core';
 import { Router, NavigationEnd, RouterLink } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
@@ -798,6 +799,7 @@ const DP_DEFAULT: SidebarData = {
 };
 
 export const SIDEBAR_MAP: Record<string, SidebarData> = {
+  ...QA_SIDEBAR,
 
   // ── Rust ──────────────────────────────────────────────────────────────────
   'rust/fundamentals': {
@@ -52243,7 +52245,7 @@ export class PageSidebarComponent {
     this.currentUrl().replace(/^\//, '').split('?')[0]
   );
 
-  section = computed<'angular' | 'csharp' | 'aspnet' | 'sql' | 'typescript' | 'react' | 'javascript' | 'html' | 'css' | 'security' | 'api-design' | 'observability' | 'mongodb' | 'redis' | 'graphql' | 'messaging' | 'testing-hub' | 'dsa' | 'ai' | 'python' | 'node' | 'go' | 'rust' | 'blazor' | 'devops' | 'aws' | 'azure' | 'linux' | 'terraform' | 'containers' | 'service-mesh' | 'system-design' | 'arch-patterns' | 'design-patterns'>(() =>
+  section = computed<'angular' | 'csharp' | 'aspnet' | 'sql' | 'typescript' | 'react' | 'javascript' | 'html' | 'css' | 'security' | 'api-design' | 'observability' | 'mongodb' | 'redis' | 'graphql' | 'messaging' | 'testing-hub' | 'dsa' | 'ai' | 'qa' | 'python' | 'node' | 'go' | 'rust' | 'blazor' | 'devops' | 'aws' | 'azure' | 'linux' | 'terraform' | 'containers' | 'service-mesh' | 'system-design' | 'arch-patterns' | 'design-patterns'>(() =>
     this.currentUrl().startsWith('/csharp')         ? 'csharp'
     : this.currentUrl().startsWith('/aspnet')       ? 'aspnet'
     : this.currentUrl().startsWith('/sql')          ? 'sql'
@@ -52262,6 +52264,7 @@ export class PageSidebarComponent {
     : this.currentUrl().startsWith('/testing-hub')   ? 'testing-hub'
     : this.currentUrl().startsWith('/dsa')           ? 'dsa'
     : this.currentUrl().startsWith('/ai')            ? 'ai'
+    : this.currentUrl().startsWith('/qa')            ? 'qa'
     : this.currentUrl().startsWith('/python')        ? 'python'
     : this.currentUrl().startsWith('/node')          ? 'node'
     : this.currentUrl().startsWith('/go')            ? 'go'
@@ -52301,6 +52304,7 @@ export class PageSidebarComponent {
            : this.section() === 'testing-hub'   ? TESTING_DEFAULT
            : this.section() === 'dsa'           ? DSA_DEFAULT
            : this.section() === 'ai'            ? AI_DEFAULT
+           : this.section() === 'qa'            ? QA_DEFAULT
            : this.section() === 'python'        ? PYTHON_DEFAULT
            : this.section() === 'node'          ? NODE_DEFAULT
            : this.section() === 'go'            ? GO_DEFAULT
@@ -52339,6 +52343,7 @@ export class PageSidebarComponent {
       case 'testing-hub':     return '📖 Testing Docs';
       case 'dsa':             return '📖 DSA Resources';
       case 'ai':              return '📖 AI/ML Docs';
+      case 'qa':              return '📖 QA Engineering Docs';
       case 'python':          return '📖 Python Docs';
       case 'node':            return '📖 Node.js Docs';
       case 'go':              return '📖 Go Docs';

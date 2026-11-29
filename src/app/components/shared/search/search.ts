@@ -142,6 +142,7 @@ export class SearchComponent {
     if (route.startsWith('redis-'))       return '/redis/'            + route.slice('redis-'.length);
     if (route.startsWith('gql-'))         return '/graphql/'          + route.slice('gql-'.length);
     if (route.startsWith('kafka-'))       return '/messaging/'         + route.slice('kafka-'.length);
+    if (route.startsWith('qa-'))           return '/qa/'                + route.slice('qa-'.length);
     if (route.startsWith('test-'))        return '/testing-hub/'       + route.slice('test-'.length);
     if (route.startsWith('dsa-'))         return '/dsa/'               + route.slice('dsa-'.length);
     if (route.startsWith('ai-'))          return '/ai/'                + route.slice('ai-'.length);

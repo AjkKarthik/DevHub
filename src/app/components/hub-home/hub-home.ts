@@ -617,6 +617,20 @@ export class HubHome {
       ],
     },
 
+    {
+      group: 'fundamentals', name: "QA Engineering", time: '~8 hrs',
+      tagline: "Test design, defect management, exploratory testing and QA automation.",
+      icon: '🔍', gradient: 'linear-gradient(135deg, #4d7c0f 0%, #1a2e05 100%)',
+      textDark: false, route: '/qa', available: true, topics: 24,
+      sub: "Test Design · Selenium · Postman · JMeter",
+      roles: ["frontend","backend","architect"],
+      highlights: [
+        "Equivalence partitioning, boundary values, decision tables, state transitions",
+        "Test planning, risk-based testing, traceability and defect lifecycle",
+        "Exploratory, regression, accessibility, cross-browser and mobile testing",
+        "Selenium, API and performance testing, framework design and QA metrics"
+      ],
+    },
     // ── AI ────────────────────────────────────────────────────────────────────
     {
       group: 'ai', name: 'AI & LLMs', time: '~8 hrs',
