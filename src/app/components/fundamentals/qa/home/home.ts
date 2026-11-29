@@ -131,7 +131,7 @@ const ALL_TOPICS: Topic[] = [
       "Heuristics and tours",
       "Session notes and debriefs"
     ],
-    "available": false
+    "available": true
   },
   {
     "title": "Usability Testing",
@@ -145,7 +145,7 @@ const ALL_TOPICS: Topic[] = [
       "Nielsen heuristics",
       "SUS questionnaire"
     ],
-    "available": false
+    "available": true
   },
   {
     "title": "Accessibility Testing for QA",
@@ -159,7 +159,7 @@ const ALL_TOPICS: Topic[] = [
       "axe and Lighthouse",
       "Automation finds only part"
     ],
-    "available": false
+    "available": true
   },
   {
     "title": "Cross-Browser & Cross-Device Testing",
@@ -173,7 +173,7 @@ const ALL_TOPICS: Topic[] = [
       "Cloud grids",
       "Visual differences"
     ],
-    "available": false
+    "available": true
   },
   {
     "title": "Mobile App Testing",
@@ -187,7 +187,7 @@ const ALL_TOPICS: Topic[] = [
       "Permissions and OS versions",
       "Appium overview"
     ],
-    "available": false
+    "available": true
   },
   {
     "title": "Test Automation Fundamentals",
@@ -201,7 +201,7 @@ const ALL_TOPICS: Topic[] = [
       "Flaky tests",
       "Manual testing still matters"
     ],
-    "available": false
+    "available": true
   },
   {
     "title": "Selenium WebDriver",
@@ -215,7 +215,7 @@ const ALL_TOPICS: Topic[] = [
       "Page Object Model",
       "Grid for parallel runs"
     ],
-    "available": false
+    "available": true
   },
   {
     "title": "Playwright & Cypress for QA",
@@ -229,7 +229,7 @@ const ALL_TOPICS: Topic[] = [
       "Retries vs fixing flakiness",
       "Tool selection criteria"
     ],
-    "available": false
+    "available": true
   },
   {
     "title": "API Testing for QA",
@@ -243,7 +243,7 @@ const ALL_TOPICS: Topic[] = [
       "Newman in CI",
       "REST Assured for Java teams"
     ],
-    "available": false
+    "available": true
   },
   {
     "title": "Automation Framework Design",
@@ -257,7 +257,7 @@ const ALL_TOPICS: Topic[] = [
       "BDD with Gherkin",
       "Config and environments"
     ],
-    "available": false
+    "available": true
   },
   {
     "title": "Performance & Load Testing for QA",
@@ -271,7 +271,7 @@ const ALL_TOPICS: Topic[] = [
       "Thresholds",
       "Reporting bottlenecks"
     ],
-    "available": false
+    "available": true
   },
   {
     "title": "Security Testing Basics for QA",
@@ -285,7 +285,7 @@ const ALL_TOPICS: Topic[] = [
       "ZAP baseline scans",
       "Responsible reporting"
     ],
-    "available": false
+    "available": true
   },
   {
     "title": "Agile & Scrum Testing",
@@ -299,7 +299,7 @@ const ALL_TOPICS: Topic[] = [
       "Three amigos",
       "Gherkin acceptance criteria"
     ],
-    "available": false
+    "available": true
   },
   {
     "title": "Test Management & Metrics",
@@ -313,7 +313,7 @@ const ALL_TOPICS: Topic[] = [
       "Avoid vanity metrics",
       "Test summary reports"
     ],
-    "available": false
+    "available": true
   },
   {
     "title": "QA Cheat Sheet",
@@ -326,7 +326,7 @@ const ALL_TOPICS: Topic[] = [
       "Bug report template",
       "Testing types at a glance"
     ],
-    "available": false
+    "available": true
   },
   {
     "title": "QA Interview Prep",
@@ -339,7 +339,7 @@ const ALL_TOPICS: Topic[] = [
       "Defect management",
       "Agile QA"
     ],
-    "available": false
+    "available": true
   }
 ];
 

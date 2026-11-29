@@ -1,0 +1,13 @@
+$accent: #4d7c0f;
+$tint: #f7fee7;
+
+.qa-page { max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.page-header-icon.qa-icon { background: $accent; color: #fff; font-size: 1.25rem; font-weight: 800; }
+.page-subtitle code { background: $tint; color: $accent; padding: 1px 5px; border-radius: 4px; }
+.qa-section { margin-bottom: 2rem; h2 { font-size: 1.4rem; font-weight: 700; color: $accent; margin-bottom: 1rem; } }
+
+:host-context(body.dark) {
+  .page-header-icon.qa-icon { background: #bef264; color: #1a2e05; }
+  .page-subtitle code { background: #1a2e05; color: #bef264; }
+  .qa-section h2 { color: #bef264; }
+}

@@ -149,7 +149,7 @@ export class ProgressService {
   readonly aiPct     = computed(() => Math.round((this.aiCount() / this.aiTotal) * 100));
 
   // ── QA Engineering (keys prefixed 'qa-') ──
-  readonly qaTotal = 8;
+  readonly qaTotal = 22;
   readonly qaCount = computed(() => [...this._done()].filter(r => r.startsWith('qa-')).length);
   readonly qaPct   = computed(() => Math.round((this.qaCount() / this.qaTotal) * 100));
 

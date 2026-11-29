@@ -55,6 +55,101 @@ const GROUPS: NavGroup[] = [
         "slug": "smoke-sanity",
         "label": "Smoke & Sanity Testing",
         "track": true
+      },
+      {
+        "slug": "exploratory-testing",
+        "label": "Exploratory Testing",
+        "track": true
+      },
+      {
+        "slug": "usability-testing",
+        "label": "Usability Testing",
+        "track": true
+      },
+      {
+        "slug": "accessibility-testing",
+        "label": "Accessibility Testing for QA",
+        "track": true
+      },
+      {
+        "slug": "cross-browser",
+        "label": "Cross-Browser & Cross-Device Testing",
+        "track": true
+      },
+      {
+        "slug": "mobile-testing",
+        "label": "Mobile App Testing",
+        "track": true
+      }
+    ]
+  },
+  {
+    "label": "Automation",
+    "items": [
+      {
+        "slug": "automation-fundamentals",
+        "label": "Test Automation Fundamentals",
+        "track": true
+      },
+      {
+        "slug": "selenium",
+        "label": "Selenium WebDriver",
+        "track": true
+      },
+      {
+        "slug": "playwright-cypress-qa",
+        "label": "Playwright & Cypress for QA",
+        "track": true
+      },
+      {
+        "slug": "api-testing-qa",
+        "label": "API Testing for QA",
+        "track": true
+      },
+      {
+        "slug": "framework-design",
+        "label": "Automation Framework Design",
+        "track": true
+      }
+    ]
+  },
+  {
+    "label": "Non-Functional & Process",
+    "items": [
+      {
+        "slug": "performance-testing-qa",
+        "label": "Performance & Load Testing for QA",
+        "track": true
+      },
+      {
+        "slug": "security-testing-qa",
+        "label": "Security Testing Basics for QA",
+        "track": true
+      },
+      {
+        "slug": "agile-testing",
+        "label": "Agile & Scrum Testing",
+        "track": true
+      },
+      {
+        "slug": "test-management",
+        "label": "Test Management & Metrics",
+        "track": true
+      }
+    ]
+  },
+  {
+    "label": "Reference",
+    "items": [
+      {
+        "slug": "cheatsheet",
+        "label": "QA Cheat Sheet",
+        "track": false
+      },
+      {
+        "slug": "interview-prep",
+        "label": "QA Interview Prep",
+        "track": false
       }
     ]
   }

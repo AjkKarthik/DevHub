@@ -87,6 +87,118 @@ export const QA_SEARCH: SearchEntry[] = [
     "keywords": "smoke testing sanity testing build verification bvt gate deployment post deploy health check"
   },
   {
+    "route": "qa-exploratory-testing",
+    "title": "Exploratory Testing",
+    "section": "QA Engineering",
+    "difficulty": "intermediate",
+    "keywords": "exploratory testing charter session based test management sbtm heuristic tour debrief"
+  },
+  {
+    "route": "qa-usability-testing",
+    "title": "Usability Testing",
+    "section": "QA Engineering",
+    "difficulty": "beginner",
+    "keywords": "usability testing ux heuristic evaluation nielsen think aloud sus moderated unmoderated"
+  },
+  {
+    "route": "qa-accessibility-testing",
+    "title": "Accessibility Testing for QA",
+    "section": "QA Engineering",
+    "difficulty": "intermediate",
+    "keywords": "accessibility testing wcag 2.2 a11y keyboard screen reader nvda voiceover axe lighthouse contrast"
+  },
+  {
+    "route": "qa-cross-browser",
+    "title": "Cross-Browser & Cross-Device Testing",
+    "section": "QA Engineering",
+    "difficulty": "intermediate",
+    "keywords": "cross browser cross device matrix chromium webkit gecko responsive browserstack sauce labs grid"
+  },
+  {
+    "route": "qa-mobile-testing",
+    "title": "Mobile App Testing",
+    "section": "QA Engineering",
+    "difficulty": "intermediate",
+    "keywords": "mobile app testing android ios emulator simulator real device appium interruption network permissions"
+  },
+  {
+    "route": "qa-automation-fundamentals",
+    "title": "Test Automation Fundamentals",
+    "section": "QA Engineering",
+    "difficulty": "beginner",
+    "keywords": "test automation roi what to automate pyramid flaky tests maintenance candidate"
+  },
+  {
+    "route": "qa-selenium",
+    "title": "Selenium WebDriver",
+    "section": "QA Engineering",
+    "difficulty": "intermediate",
+    "keywords": "selenium webdriver locator xpath css explicit wait implicit wait page object model grid java"
+  },
+  {
+    "route": "qa-playwright-cypress-qa",
+    "title": "Playwright & Cypress for QA",
+    "section": "QA Engineering",
+    "difficulty": "intermediate",
+    "keywords": "playwright cypress qa workflow test case mapping tags reporting trace retries tool selection"
+  },
+  {
+    "route": "qa-api-testing-qa",
+    "title": "API Testing for QA",
+    "section": "QA Engineering",
+    "difficulty": "intermediate",
+    "keywords": "api testing postman newman collection environment variable pm.test rest assured status code schema"
+  },
+  {
+    "route": "qa-framework-design",
+    "title": "Automation Framework Design",
+    "section": "QA Engineering",
+    "difficulty": "advanced",
+    "keywords": "automation framework design page object model data driven keyword driven hybrid bdd gherkin cucumber layering"
+  },
+  {
+    "route": "qa-performance-testing-qa",
+    "title": "Performance & Load Testing for QA",
+    "section": "QA Engineering",
+    "difficulty": "intermediate",
+    "keywords": "performance load stress spike soak testing jmeter k6 percentile p95 throughput threshold bottleneck"
+  },
+  {
+    "route": "qa-security-testing-qa",
+    "title": "Security Testing Basics for QA",
+    "section": "QA Engineering",
+    "difficulty": "intermediate",
+    "keywords": "security testing qa owasp top 10 access control idor injection xss zap dast scan"
+  },
+  {
+    "route": "qa-agile-testing",
+    "title": "Agile & Scrum Testing",
+    "section": "QA Engineering",
+    "difficulty": "beginner",
+    "keywords": "agile scrum testing sprint quadrants definition of done three amigos bdd gherkin given when then"
+  },
+  {
+    "route": "qa-test-management",
+    "title": "Test Management & Metrics",
+    "section": "QA Engineering",
+    "difficulty": "intermediate",
+    "keywords": "test management testrail zephyr xray jira metrics defect density removal efficiency coverage report"
+  },
+  {
+    "route": "qa-cheatsheet",
+    "title": "QA Cheat Sheet",
+    "section": "QA Engineering",
+    "difficulty": "beginner",
+    "keywords": "qa cheat sheet istqb glossary test design technique bug report template"
+  },
+  {
+    "route": "qa-interview-prep",
+    "title": "QA Interview Prep",
+    "section": "QA Engineering",
+    "difficulty": "intermediate",
+    "keywords": "qa interview questions manual testing automation selenium defect agile"
+  },
+  {
     "route": "hub-qa",
     "title": "QA Engineering",
     "section": "Fundamentals",
@@ -653,12 +765,13 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
   },
   "qa/exploratory-testing": {
     "apis": [
-      "Equivalence partitioning",
-      "Boundary value analysis",
-      "Severity vs priority",
-      "Entry/exit criteria",
-      "Page Object Model",
-      "RTM"
+      "Charter",
+      "Session (SBTM)",
+      "TBS metrics",
+      "Heuristic",
+      "Tour",
+      "Debrief",
+      "Session notes"
     ],
     "related": [
       {
@@ -674,7 +787,7 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
         "route": "/qa"
       }
     ],
-    "tip": "Write every bug report so that a developer who has never seen the feature can reproduce it on the first try: exact steps, test data, environment and build, expected vs actual result, and evidence.",
+    "tip": "Write the charter before you start and keep it to one sentence: \"Explore <target> with <resources> to discover <information>\". A charter that tries to cover the whole app is not a charter.",
     "docs": [
       {
         "label": "ISTQB Glossary",
@@ -707,20 +820,19 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
       }
     ],
     "gotchas": [
-      "Severity is the technical impact; priority is how soon it must be fixed — they are set by different people",
-      "A test case without an expected result is not a test case",
-      "Automating an unstable feature creates maintenance work, not coverage",
-      "Passing tests prove only what they check — coverage numbers say nothing about the quality of assertions"
+      "Exploratory is not \"ad hoc\": without a charter, a time box and notes, nobody can tell what was covered.",
+      "Bugs found during exploration still need clear reproduction steps — write them while the details are fresh.",
+      "Exploration complements scripted regression; it does not replace checks that must run every release."
     ]
   },
   "qa/usability-testing": {
     "apis": [
-      "Equivalence partitioning",
-      "Boundary value analysis",
-      "Severity vs priority",
-      "Entry/exit criteria",
-      "Page Object Model",
-      "RTM"
+      "ISO 9241-11",
+      "Think-aloud",
+      "Task success rate",
+      "Time on task",
+      "SUS",
+      "Nielsen heuristics"
     ],
     "related": [
       {
@@ -736,7 +848,7 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
         "route": "/qa"
       }
     ],
-    "tip": "Write every bug report so that a developer who has never seen the feature can reproduce it on the first try: exact steps, test data, environment and build, expected vs actual result, and evidence.",
+    "tip": "Watch what participants do, not what they say they would do. Silence, hesitation and backtracking are data — note them with a timestamp instead of helping.",
     "docs": [
       {
         "label": "ISTQB Glossary",
@@ -769,20 +881,20 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
       }
     ],
     "gotchas": [
-      "Severity is the technical impact; priority is how soon it must be fixed — they are set by different people",
-      "A test case without an expected result is not a test case",
-      "Automating an unstable feature creates maintenance work, not coverage",
-      "Passing tests prove only what they check — coverage numbers say nothing about the quality of assertions"
+      "Do not lead the participant (\"click the blue button\"); give a goal (\"buy a pair of size 42 running shoes\").",
+      "A SUS score is not a percentage: 68 is roughly average, not \"68% usable\".",
+      "Testers are rarely representative users — usability findings need real target users."
     ]
   },
   "qa/accessibility-testing": {
     "apis": [
-      "Equivalence partitioning",
-      "Boundary value analysis",
-      "Severity vs priority",
-      "Entry/exit criteria",
-      "Page Object Model",
-      "RTM"
+      "WCAG 2.2",
+      "POUR",
+      "Contrast ratio",
+      "Keyboard pass",
+      "Screen reader",
+      "axe-core",
+      "Lighthouse"
     ],
     "related": [
       {
@@ -798,7 +910,7 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
         "route": "/qa"
       }
     ],
-    "tip": "Write every bug report so that a developer who has never seen the feature can reproduce it on the first try: exact steps, test data, environment and build, expected vs actual result, and evidence.",
+    "tip": "Start every accessibility check by unplugging the mouse: Tab through the page, operate every control with the keyboard and watch where focus goes. It finds a large share of serious issues in minutes.",
     "docs": [
       {
         "label": "ISTQB Glossary",
@@ -831,20 +943,19 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
       }
     ],
     "gotchas": [
-      "Severity is the technical impact; priority is how soon it must be fixed — they are set by different people",
-      "A test case without an expected result is not a test case",
-      "Automating an unstable feature creates maintenance work, not coverage",
-      "Passing tests prove only what they check — coverage numbers say nothing about the quality of assertions"
+      "A clean automated audit does not mean the page is accessible — tools cannot judge whether alt text or focus order makes sense.",
+      "WCAG 2.2 removed success criterion 4.1.1 Parsing; old checklists still list it.",
+      "Screen readers behave differently with different browsers: NVDA with Firefox or Chrome, VoiceOver with Safari."
     ]
   },
   "qa/cross-browser": {
     "apis": [
-      "Equivalence partitioning",
-      "Boundary value analysis",
-      "Severity vs priority",
-      "Entry/exit criteria",
-      "Page Object Model",
-      "RTM"
+      "Browser matrix",
+      "Rendering engine",
+      "Breakpoints",
+      "Playwright projects",
+      "Cloud device grid",
+      "Visual comparison"
     ],
     "related": [
       {
@@ -860,7 +971,7 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
         "route": "/qa"
       }
     ],
-    "tip": "Write every bug report so that a developer who has never seen the feature can reproduce it on the first try: exact steps, test data, environment and build, expected vs actual result, and evidence.",
+    "tip": "Build the matrix from your own analytics, not from a list of \"all browsers\". Cover the engines (Chromium, WebKit, Gecko) on the platforms that make up most of your traffic, then add anything with a contractual requirement.",
     "docs": [
       {
         "label": "ISTQB Glossary",
@@ -893,20 +1004,20 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
       }
     ],
     "gotchas": [
-      "Severity is the technical impact; priority is how soon it must be fixed — they are set by different people",
-      "A test case without an expected result is not a test case",
-      "Automating an unstable feature creates maintenance work, not coverage",
-      "Passing tests prove only what they check — coverage numbers say nothing about the quality of assertions"
+      "Every browser on iOS uses Apple’s WebKit engine (outside the EU exceptions), so \"Chrome on iPhone\" behaves like Safari, not like Chrome on Android.",
+      "Device emulation in DevTools changes viewport and user agent, not the engine — it does not replace testing in real Safari.",
+      "Playwright’s WebKit build is close to Safari but not identical; check critical flows on real Safari too."
     ]
   },
   "qa/mobile-testing": {
     "apis": [
-      "Equivalence partitioning",
-      "Boundary value analysis",
-      "Severity vs priority",
-      "Entry/exit criteria",
-      "Page Object Model",
-      "RTM"
+      "Emulator / simulator",
+      "Real device",
+      "App lifecycle",
+      "Interruptions",
+      "Network conditioning",
+      "Runtime permissions",
+      "Appium"
     ],
     "related": [
       {
@@ -922,7 +1033,7 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
         "route": "/qa"
       }
     ],
-    "tip": "Write every bug report so that a developer who has never seen the feature can reproduce it on the first try: exact steps, test data, environment and build, expected vs actual result, and evidence.",
+    "tip": "For every key screen, run the \"interrupt and resume\" check: background the app, rotate the device, receive a call or notification, switch networks, then come back. Data loss and crashes here are the most common mobile-only bugs.",
     "docs": [
       {
         "label": "ISTQB Glossary",
@@ -955,20 +1066,19 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
       }
     ],
     "gotchas": [
-      "Severity is the technical impact; priority is how soon it must be fixed — they are set by different people",
-      "A test case without an expected result is not a test case",
-      "Automating an unstable feature creates maintenance work, not coverage",
-      "Passing tests prove only what they check — coverage numbers say nothing about the quality of assertions"
+      "The iOS Simulator runs on your Mac’s CPU and does not emulate a real device’s performance, memory pressure or camera.",
+      "Android \"Don’t keep activities\" (developer options) is the quickest way to reproduce state loss when the OS destroys a background activity.",
+      "Store builds differ from debug builds (minification, signing, release flags) — always smoke test the release build."
     ]
   },
   "qa/automation-fundamentals": {
     "apis": [
-      "Equivalence partitioning",
-      "Boundary value analysis",
-      "Severity vs priority",
-      "Entry/exit criteria",
-      "Page Object Model",
-      "RTM"
+      "Automation candidate",
+      "ROI / break-even",
+      "Test pyramid",
+      "Flaky test",
+      "Quarantine",
+      "Maintenance cost"
     ],
     "related": [
       {
@@ -984,7 +1094,7 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
         "route": "/qa"
       }
     ],
-    "tip": "Write every bug report so that a developer who has never seen the feature can reproduce it on the first try: exact steps, test data, environment and build, expected vs actual result, and evidence.",
+    "tip": "Automate checks that are repeated often, stable in behaviour and expensive to run by hand. A test that runs once a year, or a screen redesigned every sprint, is usually cheaper to test manually.",
     "docs": [
       {
         "label": "ISTQB Glossary",
@@ -1017,20 +1127,20 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
       }
     ],
     "gotchas": [
-      "Severity is the technical impact; priority is how soon it must be fixed — they are set by different people",
-      "A test case without an expected result is not a test case",
-      "Automating an unstable feature creates maintenance work, not coverage",
-      "Passing tests prove only what they check — coverage numbers say nothing about the quality of assertions"
+      "Automation coverage percentages say nothing about whether the right things are checked.",
+      "A test that sometimes fails for no reason is worse than no test: people learn to ignore red builds.",
+      "Retrying flaky tests hides real race conditions in the product as well as in the test."
     ]
   },
   "qa/selenium": {
     "apis": [
-      "Equivalence partitioning",
-      "Boundary value analysis",
-      "Severity vs priority",
-      "Entry/exit criteria",
-      "Page Object Model",
-      "RTM"
+      "WebDriver",
+      "By locators",
+      "WebDriverWait",
+      "ExpectedConditions",
+      "Page Object",
+      "Selenium Grid",
+      "Selenium Manager"
     ],
     "related": [
       {
@@ -1046,7 +1156,7 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
         "route": "/qa"
       }
     ],
-    "tip": "Write every bug report so that a developer who has never seen the feature can reproduce it on the first try: exact steps, test data, environment and build, expected vs actual result, and evidence.",
+    "tip": "Never mix implicit and explicit waits. Keep the implicit wait at zero and use WebDriverWait with a clear condition for anything that appears asynchronously.",
     "docs": [
       {
         "label": "ISTQB Glossary",
@@ -1079,20 +1189,20 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
       }
     ],
     "gotchas": [
-      "Severity is the technical impact; priority is how soon it must be fixed — they are set by different people",
-      "A test case without an expected result is not a test case",
-      "Automating an unstable feature creates maintenance work, not coverage",
-      "Passing tests prove only what they check — coverage numbers say nothing about the quality of assertions"
+      "Selenium Manager (bundled since Selenium 4.6) downloads matching drivers automatically — manual chromedriver downloads are usually no longer needed.",
+      "A located WebElement can go stale if the DOM re-renders; locate again instead of caching elements for long.",
+      "Thread.sleep makes tests slow and still flaky; it is not a synchronisation strategy."
     ]
   },
   "qa/playwright-cypress-qa": {
     "apis": [
-      "Equivalence partitioning",
-      "Boundary value analysis",
-      "Severity vs priority",
-      "Entry/exit criteria",
-      "Page Object Model",
-      "RTM"
+      "test.describe / test",
+      "Tags (@smoke)",
+      "--grep",
+      "HTML report",
+      "Trace viewer",
+      "retries",
+      "cy.intercept"
     ],
     "related": [
       {
@@ -1108,7 +1218,7 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
         "route": "/qa"
       }
     ],
-    "tip": "Write every bug report so that a developer who has never seen the feature can reproduce it on the first try: exact steps, test data, environment and build, expected vs actual result, and evidence.",
+    "tip": "Put the test management ID in the test title (for example \"[TC-1042] guest can check out\") so a failure in CI links straight back to the manual case and its requirement.",
     "docs": [
       {
         "label": "ISTQB Glossary",
@@ -1141,20 +1251,20 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
       }
     ],
     "gotchas": [
-      "Severity is the technical impact; priority is how soon it must be fixed — they are set by different people",
-      "A test case without an expected result is not a test case",
-      "Automating an unstable feature creates maintenance work, not coverage",
-      "Passing tests prove only what they check — coverage numbers say nothing about the quality of assertions"
+      "Playwright tags: since v1.42 you can pass { tag: '@smoke' } as test details; \"@smoke\" in the title also still works with --grep.",
+      "Retries make a flaky test pass but Playwright still reports it as \"flaky\" — read that column instead of trusting the green total.",
+      "Cypress commands are enqueued and run asynchronously; you cannot assign their results to variables like normal promises."
     ]
   },
   "qa/api-testing-qa": {
     "apis": [
-      "Equivalence partitioning",
-      "Boundary value analysis",
-      "Severity vs priority",
-      "Entry/exit criteria",
-      "Page Object Model",
-      "RTM"
+      "Status code",
+      "JSON schema",
+      "Postman collection",
+      "Environment variable",
+      "pm.test",
+      "Newman",
+      "REST Assured"
     ],
     "related": [
       {
@@ -1170,7 +1280,7 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
         "route": "/qa"
       }
     ],
-    "tip": "Write every bug report so that a developer who has never seen the feature can reproduce it on the first try: exact steps, test data, environment and build, expected vs actual result, and evidence.",
+    "tip": "For every endpoint test four things before anything else: the happy path, invalid input (400 / 422), missing or wrong authentication (401 / 403) and a resource that does not exist (404). These catch most API defects quickly.",
     "docs": [
       {
         "label": "ISTQB Glossary",
@@ -1203,20 +1313,20 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
       }
     ],
     "gotchas": [
-      "Severity is the technical impact; priority is how soon it must be fixed — they are set by different people",
-      "A test case without an expected result is not a test case",
-      "Automating an unstable feature creates maintenance work, not coverage",
-      "Passing tests prove only what they check — coverage numbers say nothing about the quality of assertions"
+      "A 200 status with an error message in the body is still a bug — check the body, not only the code.",
+      "Never commit real tokens in Postman environments; use variables filled from CI secrets.",
+      "Tests that depend on data created by a previous request must set and read variables explicitly, or they break when run alone."
     ]
   },
   "qa/framework-design": {
     "apis": [
-      "Equivalence partitioning",
-      "Boundary value analysis",
-      "Severity vs priority",
-      "Entry/exit criteria",
-      "Page Object Model",
-      "RTM"
+      "Layered architecture",
+      "Page Object / Screenplay",
+      "Data-driven",
+      "Keyword-driven",
+      "BDD / Gherkin",
+      "Fixtures",
+      "Config per environment"
     ],
     "related": [
       {
@@ -1232,7 +1342,7 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
         "route": "/qa"
       }
     ],
-    "tip": "Write every bug report so that a developer who has never seen the feature can reproduce it on the first try: exact steps, test data, environment and build, expected vs actual result, and evidence.",
+    "tip": "Design so a test reads like the manual test case it replaces. If a reviewer needs to read locators or HTTP code to understand what a test checks, that detail belongs in a lower layer.",
     "docs": [
       {
         "label": "ISTQB Glossary",
@@ -1265,20 +1375,21 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
       }
     ],
     "gotchas": [
-      "Severity is the technical impact; priority is how soon it must be fixed — they are set by different people",
-      "A test case without an expected result is not a test case",
-      "Automating an unstable feature creates maintenance work, not coverage",
-      "Passing tests prove only what they check — coverage numbers say nothing about the quality of assertions"
+      "Gherkin is only valuable if business people read or write the scenarios; otherwise it adds a translation layer for nothing.",
+      "Keyword-driven frameworks grow their own mini-language; keep the keyword set small and documented.",
+      "A \"framework\" that wraps every tool API in custom code becomes a second product to maintain — wrap only what adds meaning."
     ]
   },
   "qa/performance-testing-qa": {
     "apis": [
-      "Equivalence partitioning",
-      "Boundary value analysis",
-      "Severity vs priority",
-      "Entry/exit criteria",
-      "Page Object Model",
-      "RTM"
+      "Load test",
+      "Stress test",
+      "Spike test",
+      "Soak test",
+      "Percentile (p95)",
+      "Throughput",
+      "k6 thresholds",
+      "JMeter"
     ],
     "related": [
       {
@@ -1294,7 +1405,7 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
         "route": "/qa"
       }
     ],
-    "tip": "Write every bug report so that a developer who has never seen the feature can reproduce it on the first try: exact steps, test data, environment and build, expected vs actual result, and evidence.",
+    "tip": "Agree the numbers before you test: expected peak users or requests per second, target p95 response time and acceptable error rate. Without a target, a performance test produces graphs but no verdict.",
     "docs": [
       {
         "label": "ISTQB Glossary",
@@ -1327,20 +1438,20 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
       }
     ],
     "gotchas": [
-      "Severity is the technical impact; priority is how soon it must be fixed — they are set by different people",
-      "A test case without an expected result is not a test case",
-      "Automating an unstable feature creates maintenance work, not coverage",
-      "Passing tests prove only what they check — coverage numbers say nothing about the quality of assertions"
+      "Averages hide slow requests: a 200 ms average can contain 5% of users waiting 4 seconds.",
+      "The load generator can be the bottleneck — watch its CPU and network too.",
+      "Testing against a tiny staging database gives optimistic results; data volume matters."
     ]
   },
   "qa/security-testing-qa": {
     "apis": [
-      "Equivalence partitioning",
-      "Boundary value analysis",
-      "Severity vs priority",
-      "Entry/exit criteria",
-      "Page Object Model",
-      "RTM"
+      "OWASP Top 10",
+      "Broken access control",
+      "IDOR",
+      "Injection",
+      "XSS",
+      "OWASP ZAP",
+      "DAST"
     ],
     "related": [
       {
@@ -1356,7 +1467,7 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
         "route": "/qa"
       }
     ],
-    "tip": "Write every bug report so that a developer who has never seen the feature can reproduce it on the first try: exact steps, test data, environment and build, expected vs actual result, and evidence.",
+    "tip": "Add one security question to every feature you test: \"What happens if a different user, or no user, sends exactly this request?\" Swapping an id or dropping a token finds broken access control — the top OWASP risk — with no special tools.",
     "docs": [
       {
         "label": "ISTQB Glossary",
@@ -1389,20 +1500,20 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
       }
     ],
     "gotchas": [
-      "Severity is the technical impact; priority is how soon it must be fixed — they are set by different people",
-      "A test case without an expected result is not a test case",
-      "Automating an unstable feature creates maintenance work, not coverage",
-      "Passing tests prove only what they check — coverage numbers say nothing about the quality of assertions"
+      "Only test systems you are authorised to test; scanners can modify data and trigger alerts.",
+      "Run active scans against test environments, never against production without explicit approval.",
+      "Hiding a button in the UI is not access control — always test the API directly."
     ]
   },
   "qa/agile-testing": {
     "apis": [
-      "Equivalence partitioning",
-      "Boundary value analysis",
-      "Severity vs priority",
-      "Entry/exit criteria",
-      "Page Object Model",
-      "RTM"
+      "Whole-team quality",
+      "Agile testing quadrants",
+      "Definition of Done",
+      "Three amigos",
+      "Acceptance criteria",
+      "Given / When / Then",
+      "Shift left"
     ],
     "related": [
       {
@@ -1418,7 +1529,7 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
         "route": "/qa"
       }
     ],
-    "tip": "Write every bug report so that a developer who has never seen the feature can reproduce it on the first try: exact steps, test data, environment and build, expected vs actual result, and evidence.",
+    "tip": "Join refinement before the sprint starts. Asking \"how will we test this?\" and \"what happens when ...?\" while a story is still a conversation prevents more defects than any amount of testing after the code is written.",
     "docs": [
       {
         "label": "ISTQB Glossary",
@@ -1451,20 +1562,19 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
       }
     ],
     "gotchas": [
-      "Severity is the technical impact; priority is how soon it must be fixed — they are set by different people",
-      "A test case without an expected result is not a test case",
-      "Automating an unstable feature creates maintenance work, not coverage",
-      "Passing tests prove only what they check — coverage numbers say nothing about the quality of assertions"
+      "A \"testing sprint\" after development sprints is a mini-waterfall: defects are found late and work piles up.",
+      "Acceptance criteria are not test cases — they are examples of agreed behaviour; testers still explore beyond them.",
+      "Definition of Done applies to every story; Definition of Ready is a team agreement for when a story can start."
     ]
   },
   "qa/test-management": {
     "apis": [
-      "Equivalence partitioning",
-      "Boundary value analysis",
-      "Severity vs priority",
-      "Entry/exit criteria",
-      "Page Object Model",
-      "RTM"
+      "Test case repository",
+      "Test run / cycle",
+      "Execution status",
+      "Defect removal efficiency",
+      "Escaped defects",
+      "Test summary report"
     ],
     "related": [
       {
@@ -1480,7 +1590,7 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
         "route": "/qa"
       }
     ],
-    "tip": "Write every bug report so that a developer who has never seen the feature can reproduce it on the first try: exact steps, test data, environment and build, expected vs actual result, and evidence.",
+    "tip": "Every metric you report should answer a question someone is going to decide on — \"can we release?\", \"where is the risk?\", \"is quality improving?\". If nobody would change a decision based on a number, stop reporting it.",
     "docs": [
       {
         "label": "ISTQB Glossary",
@@ -1513,20 +1623,19 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
       }
     ],
     "gotchas": [
-      "Severity is the technical impact; priority is how soon it must be fixed — they are set by different people",
-      "A test case without an expected result is not a test case",
-      "Automating an unstable feature creates maintenance work, not coverage",
-      "Passing tests prove only what they check — coverage numbers say nothing about the quality of assertions"
+      "Number of test cases executed says nothing about risk covered or defects found.",
+      "Counting bugs per tester encourages duplicate and trivial reports and damages collaboration.",
+      "Pass rate can be 98% while the 2% failing are the payment tests — always show what failed."
     ]
   },
   "qa/cheatsheet": {
     "apis": [
-      "Equivalence partitioning",
-      "Boundary value analysis",
+      "Glossary",
+      "Test design techniques",
+      "Testing types",
       "Severity vs priority",
-      "Entry/exit criteria",
-      "Page Object Model",
-      "RTM"
+      "STLC",
+      "Bug report template"
     ],
     "related": [
       {
@@ -1542,7 +1651,7 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
         "route": "/qa"
       }
     ],
-    "tip": "Write every bug report so that a developer who has never seen the feature can reproduce it on the first try: exact steps, test data, environment and build, expected vs actual result, and evidence.",
+    "tip": "When you cannot decide which technique to use, ask what kind of input you have: ranges -> boundary values, categories -> equivalence partitions, combinations of conditions -> decision table, states and events -> state transition, many parameters -> pairwise.",
     "docs": [
       {
         "label": "ISTQB Glossary",
@@ -1575,20 +1684,19 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
       }
     ],
     "gotchas": [
-      "Severity is the technical impact; priority is how soon it must be fixed — they are set by different people",
-      "A test case without an expected result is not a test case",
-      "Automating an unstable feature creates maintenance work, not coverage",
-      "Passing tests prove only what they check — coverage numbers say nothing about the quality of assertions"
+      "Severity (impact on the system) and priority (urgency to fix) are independent — a typo in the logo can be low severity and high priority.",
+      "Verification asks \"did we build it right?\"; validation asks \"did we build the right thing?\".",
+      "Retesting re-runs the failed test after a fix; regression testing checks nothing else broke."
     ]
   },
   "qa/interview-prep": {
     "apis": [
-      "Equivalence partitioning",
-      "Boundary value analysis",
-      "Severity vs priority",
-      "Entry/exit criteria",
-      "Page Object Model",
-      "RTM"
+      "Testing fundamentals",
+      "Test design",
+      "Defect management",
+      "Test types",
+      "Automation",
+      "Agile QA"
     ],
     "related": [
       {
@@ -1600,7 +1708,7 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
         "route": "/qa"
       }
     ],
-    "tip": "Write every bug report so that a developer who has never seen the feature can reproduce it on the first try: exact steps, test data, environment and build, expected vs actual result, and evidence.",
+    "tip": "Answer with a short definition, then a concrete example from a product you know, then the trade-off. \"For example, on a checkout page I would...\" is far more convincing than a textbook definition alone.",
     "docs": [
       {
         "label": "ISTQB Glossary",
@@ -1633,10 +1741,9 @@ export const QA_SIDEBAR: Record<string, SidebarData> = {
       }
     ],
     "gotchas": [
-      "Severity is the technical impact; priority is how soon it must be fixed — they are set by different people",
-      "A test case without an expected result is not a test case",
-      "Automating an unstable feature creates maintenance work, not coverage",
-      "Passing tests prove only what they check — coverage numbers say nothing about the quality of assertions"
+      "Do not claim to \"automate everything\" — interviewers look for judgement about what is worth automating.",
+      "Know the difference between severity and priority with an example of each combination.",
+      "Be ready to write test cases live for an everyday object or screen (login, a lift, a pen, a search box)."
     ]
   }
 };

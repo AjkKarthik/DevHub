@@ -131,8 +131,8 @@ that specific concept. See Phase 10 for the full plan.
 | DSA | 22 | 0 | Complete — 21 topics + home |
 | Testing | 22 | 0 | Complete — 19 topics + 3 reference |
 | AI/ML | 22 | 0 | Complete — 19 topics + 3 reference |
-| Rust | 1 | ~22 | **IN PROGRESS — hub scaffolded, Fundamentals shipped, see Phase 11** |
-| QA Engineering | 0 | ~24 | **NOT STARTED — planned, see Phase 11** |
+| Rust | 23 | 0 | Complete — 21 topics + 2 reference (Phase 11A) |
+| QA Engineering | 24 | 0 | Complete — 22 topics + 2 reference (Phase 11B) |
 
 ---
 
@@ -10332,6 +10332,8 @@ Reference:
 - `rust-interview-prep` — 30+ Q&A across ownership, lifetimes, traits, concurrency, error handling
 
 ### 11B — QA Engineering hub
+
+- [x] **DONE 2026-11-29** — hub scaffolded at `/qa` (`fundamentals/qa`, `QaNavComponent`, `qaTotal=22`) with all 22 topic pages + cheat sheet + interview prep, generated from verified specs in `tools/phase11/pages/qa/` (every TypeScript tab and challenge solution run with `tools/phase11/tscheck.js`). Phase 10 subtopics not started for this hub.
 
 **Why — and how this differs from the existing Testing hub:** DevHub already has a `fundamentals/
 testing` hub (`/testing-hub`, accent indigo `#6366f1`, `testTotal`). That hub is written from a
